@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta name="facebook-domain-verification" content="4qmgjf3coar01906qftsft964txwqr" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <!-- SEO -->
@@ -189,7 +190,7 @@
             border: none;
             cursor: pointer;
             margin: 0.5rem 0.5rem 0.5rem 0;
-			margin-top: auto;
+            margin-top: auto;
             white-space: nowrap;
         }
         .btn-whatsapp {
@@ -209,49 +210,157 @@
             transform: translateY(-3px);
         }
         .btn i { margin-right: 10px; }
-        .service-panel .btn-whatsapp {
+        .service-item .btn-whatsapp {
             background-color: var(--secondary-color);
             color: white;
         }
-        .service-panel .btn-whatsapp:hover {
+        .service-item .btn-whatsapp:hover {
             background-color: #3a4270;
             transform: translateY(-3px);
         }
-        /* Servicios (grid) */
-        .services-three-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
+
+        /* ========== SERVICIOS EN LISTA (ACORDEÓN CON PDF) ========== */
+        .services-list {
+            max-width: 950px;
+            margin: 2rem auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
         }
-        .service-panel {
-			display: flex;
-			flex-direction: column;
+        .service-item {
             background: var(--card-bg);
             border-radius: var(--border-radius-card);
-            padding: 2rem 1.8rem;
             box-shadow: var(--shadow);
+            border-left: 6px solid var(--primary-color);
+            overflow: hidden;
             transition: var(--transition);
-            text-align: center;
-            border-bottom: 5px solid var(--primary-color);
         }
-        .feature-short-list {
-            list-style: none;
+        .service-item.open {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 1.4rem 1.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Open Sans', sans-serif;
             text-align: left;
-            margin: 1.5rem 0;
+            transition: background 0.2s ease;
         }
-        .feature-short-list li {
+        .service-header:hover {
+            background: rgba(206, 146, 32, 0.07);
+        }
+        .service-title {
             display: flex;
             align-items: center;
-            gap: 0.7rem;
-            margin-bottom: 0.7rem;
-            font-size: 0.95rem;
+            gap: 1rem;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--secondary-color);
         }
-        .feature-short-list i {
+        .service-icon {
             color: var(--primary-color);
-            font-size: 1.1rem;
-            width: 1.5rem;
+            font-size: 1.4rem;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #FDF0D0;
+            border-radius: 50%;
+            flex-shrink: 0;
         }
+        .service-toggle-icon {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            transition: transform 0.35s ease;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+        .service-item.open .service-toggle-icon {
+            transform: rotate(180deg);
+        }
+        .service-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-description {
+            padding: 0 1.8rem 1rem;
+            color: var(--text-light);
+            font-size: 1.02rem;
+            margin: 0;
+        }
+        .pdf-container {
+            padding: 0 1.8rem;
+        }
+        .pdf-container iframe {
+            display: block;
+            width: 100%;
+            height: 620px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            background: #fafafa;
+        }
+        .pdf-fallback {
+            text-align: center;
+            margin: 0.8rem 0 0;
+            font-size: 0.9rem;
+        }
+        .pdf-fallback a {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+        .service-actions {
+            padding: 1.4rem 1.8rem 1.8rem;
+            text-align: center;
+        }
+
+        /* ===== Servicio destacado: Completá tu experiencia ===== */
+        .service-item.featured {
+            border-left-color: var(--secondary-color);
+            background: linear-gradient(135deg, rgba(73, 80, 141, 0.06) 0%, var(--card-bg) 55%);
+        }
+        .service-item.featured .service-icon {
+            background: rgba(73, 80, 141, 0.15);
+            color: var(--secondary-color);
+        }
+        .service-item.featured .service-title {
+            color: var(--secondary-color);
+        }
+        .service-item.featured .service-toggle-icon {
+            color: var(--secondary-color);
+        }
+        .service-item.featured .service-header:hover {
+            background: rgba(73, 80, 141, 0.08);
+        }
+        .service-item.featured .btn-whatsapp {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        .service-item.featured .btn-whatsapp:hover {
+            background-color: #3a4270;
+            transform: translateY(-3px);
+        }
+        /* ===== Fin servicio destacado ===== */
+
+        @media (max-width: 768px) {
+            .service-title { font-size: 1.1rem; }
+            .service-header { padding: 1.1rem 1.2rem; }
+            .service-description { padding: 0 1.2rem 0.8rem; }
+            .pdf-container { padding: 0 1.2rem; }
+            .pdf-container iframe { height: 460px; }
+            .service-actions { padding: 1.1rem 1.2rem 1.4rem; }
+        }
+        @media (max-width: 480px) {
+            .pdf-container iframe { height: 400px; }
+        }
+        /* ========== FIN SERVICIOS EN LISTA ========== */
+
         /* Testimonios y carrusel */
         .overall-rating { text-align: center; margin-bottom: 2.5rem; }
         .rating-score { font-size: 3rem; font-weight: 800; color: var(--secondary-color); line-height: 1; }
@@ -425,7 +534,7 @@
         .schedule-list li { display: flex; padding: 0.3rem 0; }
         .contact-link { color: inherit; text-decoration: none; transition: var(--transition); cursor: pointer; }
         .contact-link:hover { color: var(--accent-color); }
-        /* CTA final (reservas) - estilo adaptado para el sistema de turnos */
+        /* CTA final (reservas) */
         .final-cta {
             text-align: center;
             background-image: linear-gradient(to bottom, rgba(206,146,32,0.85), rgba(206,146,32,0.85)), url('reserva.webp');
@@ -446,52 +555,46 @@
             box-shadow: 0 10px 25px rgba(0,0,0,0.2);
         }
 
-	.btn-reservar-book {
-	    background: var(--accent-color); /* rojizo (#A92F26) */
-	    color: white;
-	    border: none;
-	    padding: 14px 32px;
-	    font-size: 1.2rem;
-	    font-weight: bold;
-	    border-radius: 50px;
-	    cursor: pointer;
-	    transition: var(--transition);
-	    box-shadow: var(--shadow);
-	    margin: 0.5rem 0;
-	    display: inline-flex;
-	    align-items: center;
-	    gap: 12px;
-	}
-
-	.btn-reservar-book i {
-	    color: white;
-	}
-
-	.btn-reservar-book:hover {
-	    background-color: #8a241c; /* variante más oscura del acento */
-	    transform: translateY(-3px);
-	}
-
-	.btn-reservar-book:disabled {
-	    background: #b0bec5;
-	    cursor: not-allowed;
-	    transform: none;
-	    opacity: 0.7;
-	}
+        .btn-reservar-book {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            margin: 0.5rem 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn-reservar-book i { color: white; }
+        .btn-reservar-book:hover {
+            background-color: #8a241c;
+            transform: translateY(-3px);
+        }
+        .btn-reservar-book:disabled {
+            background: #b0bec5;
+            cursor: not-allowed;
+            transform: none;
+            opacity: 0.7;
         }
         .btn-reservar-book:disabled i { color: #666; }
 
-	.mensaje-exito {
-	    display: none;
-	    margin-top: 25px;
-	    padding: 16px;
-	    background: #e6f4ea;      /* fondo verde muy claro */
-	    border-left: 5px solid #0d652d;  /* borde izquierdo verde oscuro */
-	    border-radius: 16px;
-	    color: #0d652d;           /* texto verde oscuro */
-	    font-weight: 500;
-	    text-align: center;
-	}
+        .mensaje-exito {
+            display: none;
+            margin-top: 25px;
+            padding: 16px;
+            background: #e6f4ea;
+            border-left: 5px solid #0d652d;
+            border-radius: 16px;
+            color: #0d652d;
+            font-weight: 500;
+            text-align: center;
+        }
         .link-reintentar {
             display: none;
             margin-top: 20px;
@@ -633,7 +736,6 @@
             .hero-social { justify-content: center; }
             .btn { padding: 0.8rem 1.2rem; font-size: 1rem; white-space: nowrap; }
             section { padding: 3rem 1rem; }
-            .services-three-grid { grid-template-columns: 1fr; }
             .testimonials-carousel-container { padding: 0 50px; }
             .testimonial-card { min-width: 280px; flex: 0 0 280px; padding: 1.2rem; }
             .carousel-btn { width: 40px; height: 40px; font-size: 1rem; }
@@ -693,86 +795,105 @@
     </div>
 </section>
 
-<!-- SERVICIOS -->
+<!-- SERVICIOS (LISTA CON PDF DESPLEGABLE) -->
 <section class="services" id="servicios">
     <div class="container">
         <h2>Nuestros servicios</h2>
-        <p class="text-center" style="margin-bottom: 1rem;">Elegí la opción que mejor se adapte a tu celebración: Clásica, All Inclusive, Aquacumple, Cumple Teens o talleres Arroba Lúdico.</p>
-        <div class="services-three-grid">
-            <div class="service-panel">
-                <h3>Opción 1<br>Clásica</h3>
-                <p>Alquiler exclusivo del salón con atención profesional.</p>
-                <ul class="feature-short-list">
-                    <li><i class="fas fa-check-circle"></i> Acceso a todas las instalaciones</li>
-                    <li><i class="fas fa-check-circle"></i> 2 animadores + 1 mozo + ayudante cocina</li>
-                    <li><i class="fas fa-check-circle"></i> Pintacaritas y glitter</li>
-                    <li><i class="fas fa-check-circle"></i> Menú infantil con bebida</li>
-                    <li><i class="fas fa-check-circle"></i> Piñata con bolsitas y vajilla</li>
-                    <li><i class="fas fa-check-circle"></i> Podés traer tu propia comida</li>
-                </ul>
-                <a href="https://wa.me/5493417808880?text=%C2%A1Hola!%20Quiero%20consultarles%20por%20Opci%C3%B3n%201%20Cl%C3%A1sica" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp"></i> Cotizar
-                </a>
+        <p class="text-center" style="margin-bottom: 1rem;">Hacé clic en cada servicio para desplegar los detalles completos en PDF. Elegí la experiencia que mejor se adapte a tu celebración.</p>
+        <div class="services-list">
+
+            <!-- SERVICIO 1: EXPERIENCIA INFANTIL -->
+            <div class="service-item">
+                <button class="service-header" aria-expanded="false" aria-controls="service-infantil">
+                    <span class="service-title">
+                        <span class="service-icon"><i class="fas fa-birthday-cake"></i></span>
+                        Experiencia infantil
+                    </span>
+                    <i class="fas fa-chevron-down service-toggle-icon"></i>
+                </button>
+                <div class="service-content" id="service-infantil">
+                    <p class="service-description">Cumples infantiles llenos de magia, juegos y diversión, con animadores y atención pensada para los más chicos.</p>
+                    <div class="pdf-container">
+                        <iframe data-src="Infantil.pdf" title="Detalles Experiencia infantil" loading="lazy"></iframe>
+                        <p class="pdf-fallback"><a href="Infantil.pdf" target="_blank" rel="noopener noreferrer">¿No podés ver el PDF? Abrilo en una nueva pestaña</a></p>
+                    </div>
+                    <div class="service-actions">
+                        <a href="https://wa.me/5493417808880?text=%C2%A1Hola!%20Quiero%20consultarles%20por%20la%20Experiencia%20infantil" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i> Cotizar por WhatsApp
+                        </a>
+                    </div>
+                </div>
             </div>
-            <div class="service-panel">
-                <h3>Opción 2<br>All Inclusive</h3>
-                <p>Experiencia totalmente organizada sin preocupaciones.</p>
-                <ul class="feature-short-list">
-                    <li><i class="fas fa-check-circle"></i> Todo lo de Clásica + extras</li>
-                    <li><i class="fas fa-check-circle"></i> Piñata con caramelos</li>
-                    <li><i class="fas fa-check-circle"></i> Pochoclos o heladitos</li>
-                    <li><i class="fas fa-check-circle"></i> Café y té en la torta</li>
-                    <li><i class="fas fa-check-circle"></i> Juegos con burbujas</li>
-                    <li><i class="fas fa-check-circle"></i> Coordinación total</li>
-                </ul>
-                <a href="https://wa.me/5493417808880?text=%C2%A1Hola!%20Quiero%20consultarles%20por%20Opci%C3%B3n%202%20All%20Inclusive" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp"></i> Cotizar
-                </a>
+
+            <!-- SERVICIO 2: TEEN EXPERIENCE -->
+            <div class="service-item">
+                <button class="service-header" aria-expanded="false" aria-controls="service-teen">
+                    <span class="service-title">
+                        <span class="service-icon"><i class="fas fa-music"></i></span>
+                        Teen experience
+                    </span>
+                    <i class="fas fa-chevron-down service-toggle-icon"></i>
+                </button>
+                <div class="service-content" id="service-teen">
+                    <p class="service-description">Para adolescentes: pista estilo matinée con luces, música, juegos y toda la energía teen en un espacio pensado para ellos.</p>
+                    <div class="pdf-container">
+                        <iframe data-src="Teen.pdf" title="Detalles Teen experience" loading="lazy"></iframe>
+                        <p class="pdf-fallback"><a href="Teen.pdf" target="_blank" rel="noopener noreferrer">¿No podés ver el PDF? Abrilo en una nueva pestaña</a></p>
+                    </div>
+                    <div class="service-actions">
+                        <a href="https://wa.me/5493417808880?text=%C2%A1Hola!%20Quiero%20consultarles%20por%20la%20Teen%20experience" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i> Cotizar por WhatsApp
+                        </a>
+                    </div>
+                </div>
             </div>
-            <div class="service-panel">
-                <h3>Aquacumple</h3>
-                <p>Juegos con agua en un entorno seguro (diciembre a marzo).</p>
-                <ul class="feature-short-list">
-                    <li><i class="fas fa-check-circle"></i> Juegos con agua al aire libre</li>
-                    <li><i class="fas fa-check-circle"></i> Kermés acuática + resbalador</li>
-                    <li><i class="fas fa-check-circle"></i> Actividades cooperativas</li>
-                    <li><i class="fas fa-check-circle"></i> Opcional inflable acuático</li>
-                </ul>
-                <a href="https://wa.me/5493417808880?text=%C2%A1Hola!%20Quiero%20consultarles%20por%20Aquacumple" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp"></i> Cotizar
-                </a>
+
+            <!-- SERVICIO 3: CELEBRACIÓN ADULTOS -->
+            <div class="service-item">
+                <button class="service-header" aria-expanded="false" aria-controls="service-adultos">
+                    <span class="service-title">
+                        <span class="service-icon"><i class="fas fa-glass-cheers"></i></span>
+                        Celebración adultos
+                    </span>
+                    <i class="fas fa-chevron-down service-toggle-icon"></i>
+                </button>
+                <div class="service-content" id="service-adultos">
+                    <p class="service-description">Celebraciones pensadas para adultos: cumpleaños, aniversarios y eventos especiales con la mejor atención y ambientación.</p>
+                    <div class="pdf-container">
+                        <iframe data-src="Adultos.pdf" title="Detalles Celebración adultos" loading="lazy"></iframe>
+                        <p class="pdf-fallback"><a href="Adultos.pdf" target="_blank" rel="noopener noreferrer">¿No podés ver el PDF? Abrilo en una nueva pestaña</a></p>
+                    </div>
+                    <div class="service-actions">
+                        <a href="https://wa.me/5493417808880?text=%C2%A1Hola!%20Quiero%20consultarles%20por%20la%20Celebraci%C3%B3n%20para%20adultos" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i> Cotizar por WhatsApp
+                        </a>
+                    </div>
+                </div>
             </div>
-            <div class="service-panel">
-                <h3>Cumple Teens</h3>
-                <p>Para adolescentes de 11 a 14 años: pista de baile y shows.</p>
-                <ul class="feature-short-list">
-                    <li><i class="fas fa-check-circle"></i> Pista estilo matinée con luces</li>
-                    <li><i class="fas fa-check-circle"></i> Just Dance, fútbol</li>
-                    <li><i class="fas fa-check-circle"></i> Make up artist</li>
-                    <li><i class="fas fa-check-circle"></i> Menú teens: pizza libre</li>
-                    <li><i class="fas fa-check-circle"></i> Animadores especializados</li>
-                </ul>
-                <a href="https://wa.me/5493417808880?text=%C2%A1Hola!%20Quiero%20consultarles%20por%20Cumple%20Teens" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp"></i> Cotizar
-                </a>
+
+            <!-- SERVICIO 4: COMPLETÁ TU EXPERIENCIA (destacado en azul) -->
+            <div class="service-item featured">
+                <button class="service-header" aria-expanded="false" aria-controls="service-completa">
+                    <span class="service-title">
+                        <span class="service-icon"><i class="fas fa-star"></i></span>
+                        Completá tu experiencia
+                    </span>
+                    <i class="fas fa-chevron-down service-toggle-icon"></i>
+                </button>
+                <div class="service-content" id="service-completa">
+                    <p class="service-description">Sumá todos los extras para que tu evento sea único: conocé todas las opciones disponibles para completar tu celebración.</p>
+                    <div class="pdf-container">
+                        <iframe data-src="Completa.pdf" title="Detalles Completá tu experiencia" loading="lazy"></iframe>
+                        <p class="pdf-fallback"><a href="Completa.pdf" target="_blank" rel="noopener noreferrer">¿No podés ver el PDF? Abrilo en una nueva pestaña</a></p>
+                    </div>
+                    <div class="service-actions">
+                        <a href="https://wa.me/5493417808880?text=%C2%A1Hola!%20Quiero%20consultarles%20por%20c%C3%B3mo%20completar%20mi%20experiencia" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i> Cotizar por WhatsApp
+                        </a>
+                    </div>
+                </div>
             </div>
-            <div class="service-panel">
-                <h3>Arroba Lúdico</h3>
-                <p>Creamos experiencias temáticas para crear, jugar y divertirse.</p>
-				<p style="font-size: 95%;"><strong>Talleres adaptados por edad y temática:</strong></p>
-                <ul class="feature-short-list" style="margin: 0rem;">
-                    <li><i class="fas fa-check-circle"></i> Arte sensorial</li>
-                    <li><i class="fas fa-check-circle"></i> Pastelería creativa</li>
-                    <li><i class="fas fa-check-circle"></i> Bijou</li>
-                    <li><i class="fas fa-check-circle"></i> Propuestas teen</li>
-					<li><i class="fas fa-check-circle"></i> Kermés Kids y mucho más</li>
-                </ul>
-				<p style="font-size: 98%;">Cada experiencia incluye materiales, actividades guiadas y creaciones que los participantes se llevan como souvenir.</p>
-				<p>📍 Disponible en Arroba Eventos, en tu casa o donde quieras celebrar.</p>
-                <a href="https://wa.me/5493417808880?text=%C2%A1Hola!%20Quiero%20consultarles%20por%20Arroba%20L%C3%BAdico" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp"></i> Cotizar
-                </a>
-            </div>
+
         </div>
     </div>
 </section>
@@ -852,7 +973,7 @@
     </div>
 </section>
 
-<!-- SECCIÓN RESERVAS con sistema de turnos (reemplazo total) -->
+<!-- SECCIÓN RESERVAS con sistema de turnos -->
 <section class="final-cta" id="visitas">
     <div class="container">
         <div class="booking-container">
@@ -907,7 +1028,60 @@
     });
     document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-    // Carrusel testimonios (sin modificar)
+    // ----- ACORDEÓN DE SERVICIOS CON CARGA DIFERIDA DE PDF -----
+    (function() {
+        const items = document.querySelectorAll('.service-item');
+
+        function openItem(item) {
+            const header = item.querySelector('.service-header');
+            const content = item.querySelector('.service-content');
+            const iframe = content.querySelector('iframe[data-src]');
+
+            // Cargar el PDF sólo cuando se abre por primera vez
+            if (iframe && !iframe.getAttribute('src')) {
+                iframe.setAttribute('src', iframe.dataset.src);
+            }
+
+            item.classList.add('open');
+            header.setAttribute('aria-expanded', 'true');
+            content.style.maxHeight = content.scrollHeight + 'px';
+
+            content.addEventListener('transitionend', function handler(e) {
+                if (e.propertyName === 'max-height' && item.classList.contains('open')) {
+                    content.style.maxHeight = 'none';
+                    content.removeEventListener('transitionend', handler);
+                }
+            });
+        }
+
+        function closeItem(item) {
+            const header = item.querySelector('.service-header');
+            const content = item.querySelector('.service-content');
+
+            // Fijar la altura actual antes de animar el cierre
+            content.style.maxHeight = content.scrollHeight + 'px';
+            // Forzar reflow para que la transición funcione
+            void content.offsetHeight;
+            requestAnimationFrame(() => {
+                content.style.maxHeight = '0';
+            });
+            item.classList.remove('open');
+            header.setAttribute('aria-expanded', 'false');
+        }
+
+        items.forEach(item => {
+            const header = item.querySelector('.service-header');
+            header.addEventListener('click', () => {
+                if (item.classList.contains('open')) {
+                    closeItem(item);
+                } else {
+                    openItem(item);
+                }
+            });
+        });
+    })();
+
+    // Carrusel testimonios
     (function() {
         const carousel = document.getElementById('testimonialsCarousel');
         const prevBtn = document.getElementById('testPrevBtn');
@@ -1018,7 +1192,6 @@
 
     // ----- SISTEMA DE RESERVA -----
     (function() {
-        // URL del calendario
         const RESERVA_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ22UoWYRfE3m_48_joUNSUV8fWiOoiZ2G96ulx01Fc_kaCTrpub8tmZlBSvWa0I2ERUobzza6kL?gv=true';
         const TIEMPO_MINIMO_MS = 15000;
 
@@ -1032,126 +1205,6 @@
         const linkReintentar = document.getElementById('linkReintentar');
         const warningDiv = document.getElementById('warningPopup');
         const resetLink = document.getElementById('resetLink');
-
-        // Generar el HTML
-	function generarHTMLPopup() {
-	    return `
-	    <!DOCTYPE html>
-	    <html>
-	    <head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Reservar en Arroba Eventos</title>
-		<style>
-		    * { margin: 0; padding: 0; box-sizing: border-box; }
-		    body {
-		        font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-		        background: white;
-		        display: flex;
-		        flex-direction: column;
-		        height: 100vh;
-		        overflow: hidden;
-		    }
-		    .header {
-		        background: #CE9220;
-		        color: white;
-		        padding: 12px 20px;
-		        display: flex;
-		        justify-content: space-between;
-		        align-items: center;
-		        flex-shrink: 0;
-		    }
-		    .header h2 {
-		        font-size: 1.2rem;
-		        font-weight: 500;
-		    }
-		    /* Nuevo botón estilo servicio (azul violáceo) */
-		    .btn-cerrar-estilo {
-		        background: #49508D;  /* color secundario (azul violáceo) */
-		        border: none;
-		        color: white;
-		        padding: 8px 9px;
-		        border-radius: 50px;
-		        cursor: pointer;
-		        font-size: 0.9rem;
-		        font-weight: 600;
-		        display: inline-flex;
-		        align-items: center;
-		        gap: 12px;
-		        transition: all 0.3s ease;
-		        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-		    }
-		    .btn-cerrar-estilo:hover {
-		        background: #3a4270;
-		        transform: translateY(-2px);
-		        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-		    }
-		    .btn-cerrar-estilo:active {
-		        transform: translateY(1px);
-		    }
-		    /* Cruz minimalista en círculo traslúcido */
-		    .close-icon {
-		        display: inline-flex;
-		        align-items: center;
-		        justify-content: center;
-		        width: 28px;
-		        height: 28px;
-		        background: rgba(255,255,255,0.2);
-		        border-radius: 50%;
-		        font-size: 1rem;
-		        font-weight: 400;
-		        transition: background 0.2s;
-		    }
-		    .btn-cerrar-estilo:hover .close-icon {
-		        background: rgba(255,255,255,0.4);
-		    }
-		    iframe {
-		        flex: 1;
-		        width: 100%;
-		        border: none;
-		        background: white;
-		    }
-		    .footer {
-		        background: #A92F26;
-		        padding: 16px 20px;
-		        text-align: center;
-		        font-size: 1rem;
-		        font-weight: 500;
-		        color: white;
-		        border-top: 1px solid rgba(255,255,255,0.2);
-		        flex-shrink: 0;
-		    }
-		</style>
-	    </head>
-	    <body>
-		<div class="header">
-		    <h2>📅 Agenda de visitas - Arroba Eventos</h2>
-		    <button class="btn-cerrar-estilo" id="btnCerrarManual">
-		        Ya reservé mi visita, cerrar ventana
-		        <span class="close-icon">✕</span>
-		    </button>
-		</div>
-		<iframe src="${RESERVA_URL}" allow="payment *; clipboard-write *"></iframe>
-		<div class="footer">
-		    Elegí tu horario de visita en el calendario 👆 Al cerrar esta ventana volverás al sitio.
-		</div>
-		<script>
-		    document.getElementById('btnCerrarManual').addEventListener('click', function() {
-		        if (window.opener && !window.opener.closed) {
-		            window.opener.postMessage({ tipo: 'reserva_cerrada_manual', timestamp: Date.now() }, '*');
-		        }
-		        window.close();
-		    });
-		    window.addEventListener('beforeunload', function() {
-		        if (window.opener && !window.opener.closed) {
-		            window.opener.postMessage({ tipo: 'reserva_ventana_cerrandose', timestamp: Date.now() }, '*');
-		        }
-		    });
-		<\/script>
-	    </body>
-	    </html>
-	    `;
-	}
 
         function confirmarReservaExitosa() {
             if (reservaConfirmada) return;
@@ -1189,21 +1242,20 @@
             warningDiv.style.display = 'none';
             linkReintentar.style.display = 'none';
 
-            const htmlPopup = generarHTMLPopup();
-            const blob = new Blob([htmlPopup], { type: 'text/html' });
-            const urlBlob = URL.createObjectURL(blob);
+            const popupURL = '/popup-reserva.html';
             const ancho = 950;
             const alto = 700;
             const left = (screen.width / 2) - (ancho / 2);
             const top = (screen.height / 2) - (alto / 2);
             const opciones = `width=${ancho},height=${alto},left=${left},top=${top},resizable=yes,scrollbars=yes`;
 
-            ventanaPopup = window.open(urlBlob, '_blank', opciones);
+            ventanaPopup = window.open(popupURL, '_blank', opciones);
             if (!ventanaPopup) {
                 warningDiv.style.display = 'block';
+                warningDiv.innerHTML = `⚠️ No se pudo abrir la ventana emergente. 
+                                        <a href="${RESERVA_URL}" target="_blank" rel="noopener noreferrer" style="color:white;text-decoration:underline;">Haz clic aquí para reservar directamente</a>.`;
                 return;
             }
-            setTimeout(() => URL.revokeObjectURL(urlBlob), 1000);
             if (intervalo) clearInterval(intervalo);
             tiempoApertura = Date.now();
             intervalo = setInterval(() => {
@@ -1220,7 +1272,6 @@
             }, 500);
         }
 
-        // Escuchar mensajes desde el popup (cierre manual)
         window.addEventListener('message', function(event) {
             if (event.data && event.data.tipo === 'reserva_cerrada_manual') {
                 if (!reservaConfirmada) {
@@ -1251,7 +1302,7 @@
     },
     "telephone": "+5493417808880",
     "openingHours": "Mo-Su 09:00-21:00",
-    "description": "Salón de fiestas para eventos infantiles en Rosario. Opciones Clásica, All Inclusive, Aquacumple, Cumple Teens y Arroba Lúdico.",
+    "description": "Salón de fiestas para eventos infantiles, teens y adultos en Rosario. Experiencia infantil, Teen experience, Celebración adultos y Completá tu experiencia.",
     "url": "https://www.arrobaeventos.com.ar",
     "sameAs": ["https://www.instagram.com/arroba_eventos/", "https://www.facebook.com/p/Sal%C3%B3n-Arroba-Eventos-100093817723282/"]
 }
