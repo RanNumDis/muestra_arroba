@@ -118,7 +118,7 @@
         /* Hero */
         .hero {
             position: relative;
-            background-image: linear-gradient(to bottom, rgba(253, 248, 237, 0.4), rgba(73, 80, 141, 0.6)), url('hero.png');
+            background-image: linear-gradient(to bottom, rgba(253, 248, 237, 0.4), rgba(73, 80, 141, 0.6)), url('hero.webp');
             background-position: center;
             background-size: cover;
             color: white;
@@ -295,17 +295,30 @@
             font-size: 1.02rem;
             margin: 0;
         }
-        .pdf-container {
+
+        /* ===== VISOR PDF SIN BARRA DE HERRAMIENTAS (recorte CSS) ===== */
+        .pdf-wrapper {
             padding: 0 1.8rem;
         }
-        .pdf-container iframe {
-            display: block;
-            width: 100%;
+        .pdf-container {
+            position: relative;
             height: 620px;
+            overflow: hidden;
             border: 1px solid #eee;
             border-radius: 12px;
             background: #fafafa;
         }
+        .pdf-container iframe {
+            position: absolute;
+            top: -45px;
+            left: 0;
+            width: 100%;
+            height: calc(100% + 45px);
+            border: 0;
+            display: block;
+        }
+        /* ===== FIN VISOR PDF ===== */
+
         .pdf-fallback {
             text-align: center;
             margin: 0.8rem 0 0;
@@ -320,30 +333,43 @@
             text-align: center;
         }
 
-        /* ===== Servicio destacado: Completá tu experiencia ===== */
+        /* ===== Servicio destacado: Completá tu experiencia (fondo azul, letras claras) ===== */
         .service-item.featured {
-            border-left-color: var(--secondary-color);
-            background: linear-gradient(135deg, rgba(73, 80, 141, 0.06) 0%, var(--card-bg) 55%);
+            background: var(--secondary-color);
+            border-left-color: var(--primary-color);
         }
-        .service-item.featured .service-icon {
-            background: rgba(73, 80, 141, 0.15);
-            color: var(--secondary-color);
-        }
-        .service-item.featured .service-title {
-            color: var(--secondary-color);
-        }
-        .service-item.featured .service-toggle-icon {
-            color: var(--secondary-color);
-        }
-        .service-item.featured .service-header:hover {
-            background: rgba(73, 80, 141, 0.08);
-        }
-        .service-item.featured .btn-whatsapp {
-            background-color: var(--secondary-color);
+        .service-item.featured .service-header {
             color: white;
         }
+        .service-item.featured .service-header:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .service-item.featured .service-title {
+            color: white;
+        }
+        .service-item.featured .service-icon {
+            background: rgba(255, 255, 255, 0.22);
+            color: white;
+        }
+        .service-item.featured .service-toggle-icon {
+            color: white;
+        }
+        .service-item.featured .service-description {
+            color: rgba(255, 255, 255, 0.92);
+        }
+        .service-item.featured .pdf-fallback {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .service-item.featured .pdf-fallback a {
+            color: #FFD966;
+        }
+        .service-item.featured .btn-whatsapp {
+            background-color: white;
+            color: var(--secondary-color);
+        }
         .service-item.featured .btn-whatsapp:hover {
-            background-color: #3a4270;
+            background-color: #f1f1f1;
+            color: var(--secondary-color);
             transform: translateY(-3px);
         }
         /* ===== Fin servicio destacado ===== */
@@ -352,12 +378,18 @@
             .service-title { font-size: 1.1rem; }
             .service-header { padding: 1.1rem 1.2rem; }
             .service-description { padding: 0 1.2rem 0.8rem; }
-            .pdf-container { padding: 0 1.2rem; }
-            .pdf-container iframe { height: 460px; }
+            .services { padding-left: 0.5rem; padding-right: 0.5rem; }
+            .services .container { padding-left: 0.5rem; padding-right: 0.5rem; }
+            .pdf-wrapper { padding: 0 0.25rem; }
+            .pdf-container { height: 460px; }
             .service-actions { padding: 1.1rem 1.2rem 1.4rem; }
         }
         @media (max-width: 480px) {
-            .pdf-container iframe { height: 400px; }
+            .pdf-container { height: 400px; }
+            .services { padding-left: 0.25rem; padding-right: 0.25rem; }
+            .services .container { padding-left: 0.25rem; padding-right: 0.25rem; }
+            .pdf-wrapper { padding: 0; }
+            .service-item { border-left-width: 4px; border-radius: 12px; }
         }
         /* ========== FIN SERVICIOS EN LISTA ========== */
 
@@ -537,7 +569,7 @@
         /* CTA final (reservas) */
         .final-cta {
             text-align: center;
-            background-image: linear-gradient(to bottom, rgba(206,146,32,0.85), rgba(206,146,32,0.85)), url('reserva.png');
+            background-image: linear-gradient(to bottom, rgba(206,146,32,0.85), rgba(206,146,32,0.85)), url('reserva.webp');
             background-size: cover;
             color: white;
         }
@@ -813,9 +845,11 @@
                 </button>
                 <div class="service-content" id="service-infantil">
                     <p class="service-description">Cumples infantiles llenos de magia, juegos y diversión, con animadores y atención pensada para los más chicos.</p>
-                    <div class="pdf-container">
-                        <iframe data-src="Infantil.pdf" title="Detalles Experiencia infantil" loading="lazy"></iframe>
-                        <p class="pdf-fallback"><a href="Infantil.pdf" target="_blank" rel="noopener noreferrer">¿No podés ver el PDF? Abrilo en una nueva pestaña</a></p>
+                    <div class="pdf-wrapper">
+                        <div class="pdf-container">
+                            <iframe data-src="Infantil.pdf" title="Detalles Experiencia infantil" loading="lazy"></iframe>
+                        </div>
+                        <p class="pdf-fallback">¿No podés ver el PDF? <a href="Infantil.pdf#view=FitH" target="_blank" rel="noopener noreferrer">Abrir en una nueva pestaña</a></p>
                     </div>
                     <div class="service-actions">
                         <a href="https://wa.me/5493417808880?text=%C2%A1Hola!%20Quiero%20consultarles%20por%20la%20Experiencia%20infantil" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
@@ -836,9 +870,11 @@
                 </button>
                 <div class="service-content" id="service-teen">
                     <p class="service-description">Para adolescentes: pista estilo matinée con luces, música, juegos y toda la energía teen en un espacio pensado para ellos.</p>
-                    <div class="pdf-container">
-                        <iframe data-src="Teen.pdf" title="Detalles Teen experience" loading="lazy"></iframe>
-                        <p class="pdf-fallback"><a href="Teen.pdf" target="_blank" rel="noopener noreferrer">¿No podés ver el PDF? Abrilo en una nueva pestaña</a></p>
+                    <div class="pdf-wrapper">
+                        <div class="pdf-container">
+                            <iframe data-src="Teen.pdf" title="Detalles Teen experience" loading="lazy"></iframe>
+                        </div>
+                        <p class="pdf-fallback">¿No podés ver el PDF? <a href="Teen.pdf#view=FitH" target="_blank" rel="noopener noreferrer">Abrir en una nueva pestaña</a></p>
                     </div>
                     <div class="service-actions">
                         <a href="https://wa.me/5493417808880?text=%C2%A1Hola!%20Quiero%20consultarles%20por%20la%20Teen%20experience" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
@@ -859,9 +895,11 @@
                 </button>
                 <div class="service-content" id="service-adultos">
                     <p class="service-description">Celebraciones pensadas para adultos: cumpleaños, aniversarios y eventos especiales con la mejor atención y ambientación.</p>
-                    <div class="pdf-container">
-                        <iframe data-src="Adultos.pdf" title="Detalles Celebración adultos" loading="lazy"></iframe>
-                        <p class="pdf-fallback"><a href="Adultos.pdf" target="_blank" rel="noopener noreferrer">¿No podés ver el PDF? Abrilo en una nueva pestaña</a></p>
+                    <div class="pdf-wrapper">
+                        <div class="pdf-container">
+                            <iframe data-src="Adultos.pdf" title="Detalles Celebración adultos" loading="lazy"></iframe>
+                        </div>
+                        <p class="pdf-fallback">¿No podés ver el PDF? <a href="Adultos.pdf#view=FitH" target="_blank" rel="noopener noreferrer">Abrir en una nueva pestaña</a></p>
                     </div>
                     <div class="service-actions">
                         <a href="https://wa.me/5493417808880?text=%C2%A1Hola!%20Quiero%20consultarles%20por%20la%20Celebraci%C3%B3n%20para%20adultos" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
@@ -871,7 +909,7 @@
                 </div>
             </div>
 
-            <!-- SERVICIO 4: COMPLETÁ TU EXPERIENCIA (destacado en azul) -->
+            <!-- SERVICIO 4: COMPLETÁ TU EXPERIENCIA (fondo azul, letras claras) -->
             <div class="service-item featured">
                 <button class="service-header" aria-expanded="false" aria-controls="service-completa">
                     <span class="service-title">
@@ -882,9 +920,11 @@
                 </button>
                 <div class="service-content" id="service-completa">
                     <p class="service-description">Sumá todos los extras para que tu evento sea único: conocé todas las opciones disponibles para completar tu celebración.</p>
-                    <div class="pdf-container">
-                        <iframe data-src="Completa.pdf" title="Detalles Completá tu experiencia" loading="lazy"></iframe>
-                        <p class="pdf-fallback"><a href="Completa.pdf" target="_blank" rel="noopener noreferrer">¿No podés ver el PDF? Abrilo en una nueva pestaña</a></p>
+                    <div class="pdf-wrapper">
+                        <div class="pdf-container">
+                            <iframe data-src="Completa.pdf" title="Detalles Completá tu experiencia" loading="lazy"></iframe>
+                        </div>
+                        <p class="pdf-fallback">¿No podés ver el PDF? <a href="Completa.pdf#view=FitH" target="_blank" rel="noopener noreferrer">Abrir en una nueva pestaña</a></p>
                     </div>
                     <div class="service-actions">
                         <a href="https://wa.me/5493417808880?text=%C2%A1Hola!%20Quiero%20consultarles%20por%20c%C3%B3mo%20completar%20mi%20experiencia" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
@@ -1013,7 +1053,7 @@
 <a href="https://wa.me/5493417808880" class="whatsapp-float" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
 <script>
-    // ----- Funcionalidades existentes (menú móvil, scroll suave, año, carrusel) -----
+    // ----- Funcionalidades base (menú móvil, scroll suave, año, carrusel) -----
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const nav = document.getElementById('navLinks');
     mobileBtn.addEventListener('click', () => nav.classList.toggle('active'));
@@ -1037,9 +1077,11 @@
             const content = item.querySelector('.service-content');
             const iframe = content.querySelector('iframe[data-src]');
 
-            // Cargar el PDF sólo cuando se abre por primera vez
+            // Cargar el PDF sólo cuando se abre por primera vez.
             if (iframe && !iframe.getAttribute('src')) {
-                iframe.setAttribute('src', iframe.dataset.src);
+                const src = iframe.dataset.src;
+                const separator = src.includes('#') ? '&' : '#';
+                iframe.setAttribute('src', src + separator + 'view=FitH');
             }
 
             item.classList.add('open');
